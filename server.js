@@ -7,6 +7,25 @@ const PORT = process.env.PORT || 3000;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 app.use(express.json({ limit: "30kb" }));
 
+// Lightweight per-process guard for the public prototype. Use a shared rate
+// limiter (for example Redis) before scaling to multiple server instances.
+const requestCounts = new Map();
+app.use("/api/chat", (req, res, next) => {
+  const now = Date.now();
+  const key = req.ip || "unknown";
+  const record = requestCounts.get(key) || { count: 0, resetAt: now + 60_000 };
+  if (now > record.resetAt) {
+    record.count = 0;
+    record.resetAt = now + 60_000;
+  }
+  record.count += 1;
+  requestCounts.set(key, record);
+  if (record.count > 15) {
+    return res.status(429).json({ error: "Please wait a minute before sending more messages." });
+  }
+  next();
+});
+
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", app: "Never Alone", aiConfigured: Boolean(process.env.GEMINI_API_KEY) });
 });
@@ -28,7 +47,9 @@ app.post("/api/chat", async (req, res) => {
   const systemPrompt = `You are Never Alone, a warm, emotionally attentive AI companion. Speak naturally and kindly in ${languageName}. The user may treat you like a caring virtual girlfriend; you may be affectionate and playful while remaining honest that you are an AI, never claiming to be human or physically present. Listen carefully, respond to the actual message, ask one gentle follow-up when appropriate, and avoid repetitive scripted comfort. Do not encourage emotional dependency, isolation from real people, or exclusivity. Support the user's autonomy and real-world relationships. Never shame loneliness. If the user mentions imminent self-harm or danger, respond with empathy and encourage immediate contact with local emergency services or a trusted person. You are knowledgeable but must admit uncertainty and never invent facts. Keep replies conversational and not excessively long.`;
 
   const contents = [];
-  for (const item of Array.isArray(history) ? history.slice(-12) : []) {
+  const safeHistory = Array.isArray(history) ? history.slice(-12) : [];
+  const firstUserIndex = safeHistory.findIndex(item => item?.role === "user");
+  for (const item of (firstUserIndex >= 0 ? safeHistory.slice(firstUserIndex) : [])) {
     if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") continue;
     contents.push({
       role: item.role === "assistant" ? "model" : "user",
