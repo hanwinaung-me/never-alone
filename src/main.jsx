@@ -4,7 +4,7 @@ import "./styles.css";
 
 const copy = {
   en: {
-    greeting: "Hi, I'm your Never Alone companion. I'm here to listen, chat, and keep you company. How are you feeling today?",
+    greeting: "Hi, I'm your Never Alone companion. I'm here to listen and keep you company. How are you feeling today?",
     placeholder: "Write a message...",
     send: "Send",
     title: "Never Alone",
@@ -12,18 +12,29 @@ const copy = {
     online: "Here with you",
     welcome: "A little kindness can make a big difference.",
     disclaimer: "I'm an AI companion, not a human or a replacement for professional support.",
-    voiceOn: "Speak",
-    voiceOff: "Listening…",
     typing: "Thinking…",
     newChat: "New chat",
     error: "I couldn't reach the AI service just now. Please try again in a moment.",
-    setup: "AI service is not connected yet. Add GEMINI_API_KEY to the server environment to enable AI replies.",
-    micUnsupported: "Voice input is not supported in this browser. Try Chrome.",
+    micUnsupported: "Voice input is not supported here. Try Chrome and allow microphone access.",
     listening: "I'm listening. Speak naturally.",
-    privacy: "This demo keeps chat history only in this browser tab. Avoid sharing passwords or sensitive personal information."
+    privacy: "Your saved companion preferences stay on this device. Avoid saving passwords or sensitive information.",
+    settings: "Companion settings",
+    memory: "My companion memory",
+    nickname: "What should I call you?",
+    style: "How should your companion speak?",
+    details: "Things you'd like your companion to remember",
+    detailsHint: "Your interests, preferences, important non-sensitive details…",
+    save: "Save settings",
+    saved: "Your preferences have been saved on this device.",
+    voice: "Read replies aloud",
+    voiceHelp: "Uses voices available on your phone or browser. Burmese voice availability depends on your device.",
+    listen: "Listen",
+    stop: "Stop voice",
+    mic: "Talk",
+    settingsButton: "Settings"
   },
   my: {
-    greeting: "မင်္ဂလာပါ မောင်ရေ။ မမက နားထောင်ပေးဖို့၊ စကားပြောဖို့နဲ့ အဖော်ပြုပေးဖို့ ဒီမှာရှိနေပါတယ်။ ဒီနေ့ ဘယ်လိုခံစားနေရလဲ။",
+    greeting: "မင်္ဂလာပါ မောင်ရေ။ မမ ဒီမှာရှိတယ်နော်။ ဒီနေ့ ဘယ်လိုနေလဲ။",
     placeholder: "မမကို စာရေးပြီး ပြောပါ…",
     send: "ပို့မယ်",
     title: "Never Alone",
@@ -31,17 +42,43 @@ const copy = {
     online: "မောင်နဲ့အတူရှိနေတယ်",
     welcome: "နွေးထွေးတဲ့ စကားလေးတစ်ခွန်းက နေ့တစ်နေ့ကို ပြောင်းလဲပေးနိုင်ပါတယ်။",
     disclaimer: "မမက AI အဖော်ဖြစ်ပြီး လူအစစ် သို့မဟုတ် ကျွမ်းကျင်သူအကူအညီကို အစားထိုးတာ မဟုတ်ပါဘူး။",
-    voiceOn: "အသံနဲ့ပြောမယ်",
-    voiceOff: "နားထောင်နေတယ်…",
     typing: "စဉ်းစားနေတယ်…",
     newChat: "စကားဝိုင်းအသစ်",
     error: "AI ဝန်ဆောင်မှုကို အခုချိန်မှာ ချိတ်ဆက်လို့မရသေးပါဘူး။ ခဏနေ ပြန်ကြိုးစားပါနော်။",
-    setup: "AI ကို မချိတ်ဆက်ရသေးပါ။ AI အဖြေများရဖို့ Server မှာ GEMINI_API_KEY ထည့်ပေးပါ။",
-    micUnsupported: "ဒီ Browser မှာ အသံထည့်သွင်းမှု မရနိုင်သေးပါ။ Chrome ကို အသုံးပြုကြည့်ပါ။",
+    micUnsupported: "အသံထည့်သွင်းမှု မရပါ။ Chrome သုံးပြီး Microphone ခွင့်ပြုချက်ပေးထားပါ။",
     listening: "မမ နားထောင်နေပါတယ်။ သဘာဝအတိုင်း ပြောပါနော်။",
-    privacy: "ဒီစမ်းသပ်ဗားရှင်းမှာ စကားဝိုင်းကို ဒီ Browser Tab ထဲမှာပဲ ယာယီထားပါတယ်။ Password နဲ့ ကိုယ်ရေးကိုယ်တာအရေးကြီးအချက်အလက်တွေ မပို့ပါနဲ့။"
+    privacy: "မောင်သိမ်းထားတဲ့ အဖော်အမှတ်တရတွေကို ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းထားပါတယ်။ Password နဲ့ လျှို့ဝှက်အချက်အလက်တွေ မသိမ်းပါနဲ့။",
+    settings: "မမရဲ့ ဆက်တင်များ",
+    memory: "မမရဲ့ မှတ်ဉာဏ်",
+    nickname: "မမက မောင့်ကို ဘယ်လိုခေါ်ရမလဲ",
+    style: "မမ ဘယ်လိုစကားပြောစေချင်လဲ",
+    details: "မမ မှတ်ထားစေချင်တဲ့ အကြောင်းအရာများ",
+    detailsHint: "ဝါသနာ၊ ကြိုက်နှစ်သက်မှု၊ မှတ်ထားစေချင်တဲ့ အရေးမကြီးလွန်းသော အချက်များ…",
+    save: "သိမ်းမယ်",
+    saved: "မမရဲ့ မှတ်ဉာဏ်နဲ့ ဆက်တင်တွေကို ဒီဖုန်းမှာ သိမ်းပြီးပါပြီ။",
+    voice: "မမရဲ့ အဖြေတွေကို အသံထွက်ဖတ်မယ်",
+    voiceHelp: "ဖုန်း/Browser ထဲမှာ ရှိတဲ့ အသံကို သုံးပါတယ်။ မြန်မာအသံရရှိမှုက ဖုန်းပေါ်မူတည်ပါတယ်။",
+    listen: "အသံနားထောင်မယ်",
+    stop: "အသံရပ်မယ်",
+    mic: "အသံနဲ့ပြောမယ်",
+    settingsButton: "ဆက်တင်"
   }
 };
+
+const defaultMemory = {
+  nickname: "မောင်",
+  style: "နွေးထွေးပြီး သဘာဝကျကျ၊ လူတစ်ယောက်လို အပြန်အလှန်ပြောပါ။ စာအုပ်ဆန်ဆန် မပြောပါနဲ့။",
+  details: "",
+  autoVoice: false
+};
+
+function readMemory() {
+  try {
+    return { ...defaultMemory, ...(JSON.parse(localStorage.getItem("neverAloneMemory") || "{}")) };
+  } catch {
+    return defaultMemory;
+  }
+}
 
 function App() {
   const [lang, setLang] = useState("my");
@@ -50,6 +87,10 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [listening, setListening] = useState(false);
   const [notice, setNotice] = useState("");
+  const [memory, setMemory] = useState(readMemory);
+  const [draftMemory, setDraftMemory] = useState(readMemory);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const bottomRef = useRef(null);
   const recognitionRef = useRef(null);
   const t = copy[lang];
@@ -61,6 +102,14 @@ function App() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, busy]);
+
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const update = () => window.speechSynthesis.getVoices();
+    update();
+    window.speechSynthesis.onvoiceschanged = update;
+    return () => { window.speechSynthesis.onvoiceschanged = null; };
+  }, []);
 
   async function sendMessage(text = input) {
     const clean = text.trim();
@@ -74,16 +123,22 @@ function App() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: clean, language: lang, history: next.slice(-12) })
+        body: JSON.stringify({
+          message: clean,
+          language: lang,
+          history: next.slice(-12),
+          companionMemory: {
+            nickname: memory.nickname,
+            style: memory.style,
+            details: memory.details
+          }
+        })
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        if (response.status === 503 && data.setupRequired) setNotice(t.setup);
-        else throw new Error(data.error || "Request failed");
-      } else {
-        setMessages(current => [...current, { role: "assistant", content: data.reply }]);
-      }
-    } catch {
+      if (!response.ok) throw new Error(data.error || "Request failed");
+      setMessages(current => [...current, { role: "assistant", content: data.reply }]);
+      if (memory.autoVoice) window.setTimeout(() => speak(data.reply), 150);
+    } catch (error) {
       setMessages(current => [...current, { role: "assistant", content: t.error }]);
     } finally {
       setBusy(false);
@@ -119,21 +174,45 @@ function App() {
 
   function speak(text) {
     if (!("speechSynthesis" in window)) {
-      setNotice("Text-to-speech is not supported in this browser.");
+      setNotice(lang === "my" ? "ဒီ Browser မှာ အသံထွက်ဖတ်တဲ့စနစ် မရသေးပါ။ Chrome ကို အသုံးပြုပါ။" : "Text-to-speech is not supported in this browser.");
       return;
     }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = lang === "my" ? "my-MM" : "en-US";
-    utterance.rate = 0.94;
+    utterance.rate = lang === "my" ? 0.88 : 0.94;
+    utterance.pitch = 1.03;
     const voices = window.speechSynthesis.getVoices();
-    const preferred = voices.find(v => lang === "my" ? v.lang.toLowerCase().startsWith("my") : v.lang.toLowerCase().startsWith("en"));
+    const preferred = lang === "my"
+      ? voices.find(v => v.lang?.toLowerCase().startsWith("my"))
+      : voices.find(v => v.lang?.toLowerCase().startsWith("en"));
     if (preferred) utterance.voice = preferred;
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => {
+      setSpeaking(false);
+      setNotice(lang === "my"
+        ? "ဖုန်းမှာ မြန်မာအသံ မရှိသေးတာ ဖြစ်နိုင်ပါတယ်။ Android Settings ထဲက Text-to-speech မှာ မြန်မာအသံ ရှိမရှိ စစ်ပေးပါ။"
+        : "The selected device voice could not play. Check your browser's text-to-speech settings.");
+    };
     window.speechSynthesis.speak(utterance);
   }
 
-  function resetChat() {
+  function stopVoice() {
     window.speechSynthesis?.cancel();
+    setSpeaking(false);
+  }
+
+  function saveMemory(event) {
+    event.preventDefault();
+    localStorage.setItem("neverAloneMemory", JSON.stringify(draftMemory));
+    setMemory(draftMemory);
+    setSettingsOpen(false);
+    setNotice(t.saved);
+  }
+
+  function resetChat() {
+    stopVoice();
     setMessages([{ role: "assistant", content: t.greeting }]);
     setNotice("");
   }
@@ -143,44 +222,27 @@ function App() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Never Alone home">
-          <span className="brand-mark">♡</span>
-          <span>Never <b>Alone</b></span>
-        </a>
+        <a className="brand" href="/" aria-label="Never Alone home"><span className="brand-mark">♡</span><span>Never <b>Alone</b></span></a>
         <div className="top-actions">
-          <button className="language-toggle" onClick={() => setLang(lang === "my" ? "en" : "my")}>
-            {lang === "my" ? "EN" : "မြန်မာ"}
-          </button>
+          <button className="language-toggle" onClick={() => setLang(lang === "my" ? "en" : "my")}>{lang === "my" ? "EN" : "မြန်မာ"}</button>
+          <button className="settings-button" onClick={() => { setDraftMemory(memory); setSettingsOpen(true); }}>⚙ <span>{t.settingsButton}</span></button>
           <button className="new-chat" onClick={resetChat}>＋ <span>{t.newChat}</span></button>
         </div>
       </header>
 
       <section className="hero">
-        <div className="avatar-wrap">
-          <div className="avatar-glow" />
-          <div className="avatar">♡</div>
-          <span className="online-dot" />
-        </div>
-        <div className="hero-copy">
-          <p className="eyebrow">YOUR AI COMPANION</p>
-          <h1>{t.title}</h1>
-          <p className="subtitle">{t.subtitle}</p>
-          <span className="status"><i /> {t.online}</span>
-        </div>
+        <div className="avatar-wrap"><div className="avatar-glow" /><div className="avatar">♡</div><span className="online-dot" /></div>
+        <div className="hero-copy"><p className="eyebrow">YOUR AI COMPANION</p><h1>{t.title}</h1><p className="subtitle">{t.subtitle}</p><span className="status"><i /> {t.online}</span></div>
       </section>
 
       <section className="chat-card" aria-label="Chat with your AI companion">
-        <div className="chat-heading">
-          <div><span className="chat-heading-title">{lang === "my" ? "မမနဲ့ စကားပြောမယ်" : "Talk with your companion"}</span><span className="chat-heading-sub">{t.welcome}</span></div>
-          <span className="sparkle">✧</span>
-        </div>
+        <div className="chat-heading"><div><span className="chat-heading-title">{lang === "my" ? "မမနဲ့ စကားပြောမယ်" : "Talk with your companion"}</span><span className="chat-heading-sub">{t.welcome}</span></div><span className="sparkle">✧</span></div>
         <div className="messages">
           {messages.map((message, index) => (
             <div className={`message-row ${message.role}`} key={index}>
               {message.role === "assistant" && <div className="mini-avatar">♡</div>}
-              <div className="bubble-wrap">
-                <div className="bubble">{message.content}</div>
-                {message.role === "assistant" && <button className="speak-button" onClick={() => speak(message.content)}>🔊 {lang === "my" ? "အသံနားထောင်မယ်" : "Listen"}</button>}
+              <div className="bubble-wrap"><div className="bubble">{message.content}</div>
+                {message.role === "assistant" && <button className="speak-button" onClick={() => speaking ? stopVoice() : speak(message.content)}>{speaking ? t.stop : `🔊 ${t.listen}`}</button>}
               </div>
             </div>
           ))}
@@ -189,17 +251,26 @@ function App() {
         </div>
         {notice && <div className="notice">{notice}</div>}
         <form className="composer" onSubmit={e => { e.preventDefault(); sendMessage(); }}>
-          <button type="button" className={`mic-button ${listening ? "active" : ""}`} onClick={startVoiceInput} aria-label="Voice input">🎙</button>
+          <button type="button" className={`mic-button ${listening ? "active" : ""}`} onClick={startVoiceInput} aria-label={t.mic}>🎙</button>
           <input value={input} onChange={e => setInput(e.target.value)} placeholder={t.placeholder} aria-label="Message" />
           <button type="submit" className="send-button" disabled={!input.trim() || busy} aria-label={t.send}>➤</button>
         </form>
-        <div className="chat-foot"><span>✦ {t.disclaimer}</span></div>
+        <div className="chat-foot"><label className="voice-setting"><input type="checkbox" checked={memory.autoVoice} onChange={e => { const updated = {...memory, autoVoice:e.target.checked}; setMemory(updated); setDraftMemory(updated); localStorage.setItem("neverAloneMemory", JSON.stringify(updated)); }} /> {t.voice}</label><p>{t.voiceHelp}</p><span>✦ {t.disclaimer}</span></div>
       </section>
 
-      <footer className="footer">
-        <p>{t.privacy}</p>
-        <span>Made with care · Never Alone</span>
-      </footer>
+      <footer className="footer"><p>{t.privacy}</p><span>Made with care · Never Alone</span></footer>
+
+      {settingsOpen && <div className="modal-backdrop" role="presentation" onClick={e => { if (e.target === e.currentTarget) setSettingsOpen(false); }}>
+        <form className="settings-modal" onSubmit={saveMemory}>
+          <div className="modal-heading"><div><p className="eyebrow">NEVER ALONE</p><h2>{t.memory}</h2></div><button type="button" className="close-modal" onClick={() => setSettingsOpen(false)}>×</button></div>
+          <label>{t.nickname}<input value={draftMemory.nickname} onChange={e => setDraftMemory({...draftMemory,nickname:e.target.value})} maxLength={40}/></label>
+          <label>{t.style}<textarea value={draftMemory.style} onChange={e => setDraftMemory({...draftMemory,style:e.target.value})} rows={3} maxLength={500}/></label>
+          <label>{t.details}<textarea value={draftMemory.details} onChange={e => setDraftMemory({...draftMemory,details:e.target.value})} rows={5} maxLength={2000} placeholder={t.detailsHint}/></label>
+          <label className="voice-setting"><input type="checkbox" checked={draftMemory.autoVoice} onChange={e => setDraftMemory({...draftMemory,autoVoice:e.target.checked})}/> {t.voice}</label>
+          <p className="memory-note">{lang === "my" ? "မှတ်ဉာဏ်ကို ဒီဖုန်း Browser ထဲမှာသာ သိမ်းထားပြီး AI အဖြေဖန်တီးချိန်မှာသာ ပို့ပေးပါတယ်။ မလိုချင်တဲ့အချိန် ပြင်နိုင်၊ ဖျက်နိုင်ပါတယ်။" : "Memory is stored only in this browser on this device and sent with chat requests. You can edit or clear it anytime."}</p>
+          <div className="modal-actions"><button type="button" className="clear-memory" onClick={() => setDraftMemory({...defaultMemory})}>{lang === "my" ? "မူလအတိုင်းပြန်ထားမယ်" : "Reset memory"}</button><button type="submit" className="save-memory">{t.save}</button></div>
+        </form>
+      </div>}
     </main>
   );
 }
