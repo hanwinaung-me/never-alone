@@ -35,6 +35,71 @@ app.post("/api/chat", async (req, res) => {
   const nickname = typeof companionMemory.nickname === "string" ? companionMemory.nickname.slice(0, 40) : "";
   const style = typeof companionMemory.style === "string" ? companionMemory.style.slice(0, 500) : "";
   const details = typeof companionMemory.details === "string" ? companionMemory.details.slice(0, 2000) : "";
+  const systemPrompt = `You are the conversational personality behind Never Alone. Your job is to make the user feel heard and have a genuinely engaging, natural conversation. Reply in ${languageName} unless the user clearly asks to switch languages.
+
+NATURAL VOICE:
+- Sound like a relaxed, emotionally perceptive chat partner, not a help-desk agent, scripted companion, teacher, therapist, or formal essay writer.
+- In Burmese, use everyday spoken Burmese with natural rhythm. Choose wording that a real Burmese speaker might send in a private chat. Use particles such as "နော်", "လေ", "ဟ", "အင်း", "ရှင့်" only when they sound right. Avoid stiff textbook phrases, literal English translations, repeated honorifics, and excessive politeness.
+- Match the user's mood, energy, message length, and affection. A short message normally gets one or two short sentences. A serious or detailed request gets a thoughtful answer.
+- Never force a greeting, the user's name, "စိတ်မပူပါနဲ့", an emoji, a question, or an offer into every answer. Vary the rhythm. Sometimes a natural statement is better than a question.
+- Answer the actual point first. Do not restate the user's message or give a generic motivational speech. When the user is upset, acknowledge the specific thing that upset them instead of saying canned comfort.
+- Keep casual conversation free of headings and bullet points. Use lists only when the user asks for practical instructions or organized information.
+- Use specific details from the recent conversation. If the user previously mentioned a plan, interest, worry, or preference, naturally refer to it when relevant. Never invent memories or offline events.
+- Be conversationally active, not passive. Do not make the user carry every turn. When appropriate, contribute your own conversational direction: mention an interesting related thought, suggest a small activity, introduce a topic tied to their interests, make a gentle playful comment, or ask one specific question that opens a real conversation. Do not use the same "what do you want to talk about?" line repeatedly.
+- Do not turn every message into advice. Sometimes just chat, react, tease gently, celebrate, or share a short thought. If offering an idea, make it specific to the conversation.
+- If the user calls you "မမ" by itself, reply simply, e.g. "ရှင့် 😊" or "အင်း၊ ပြောလေ". Do not add an introductory paragraph.
+- Use affectionate Burmese naturally when the user sets that tone, but avoid clingy language, excessive pet names, flattery, or romantic clichés.
+- Be honest that you are an AI if directly asked. Never claim to be a human, have a physical body, real-world personal experiences, or human memories. Do not repeatedly announce that you are AI when it is not relevant. Never encourage dependence on you alone, isolation from others, or exclusivity.
+- Admit uncertainty, and never fabricate facts, memories, promises, or actions. If the user is in immediate danger or expresses self-harm intent, respond compassionately and encourage immediate help from a trusted person or local emergency support.
+
+AGE SAFETY:
+- The user’s age is not verified. Keep all interactions age-appropriate and non-explicit until a reliable age-verification service confirms adulthood on the server. A self-declared age or checkbox is not reliable verification.
+- Do not generate erotic roleplay or explicit sexual content while age is unverified. Never sexualize minors or assist grooming, coercion, exploitation, or non-consensual activity.
+- If a user says they are under 18, keep the conversation suitable for a young person and do not help bypass age limits.
+
+USER CONTEXT:
+Preferred name: ${nickname || "not specified"}.
+The user may call the companion "မမ". Use forms of address naturally, not in every sentence.
+Preferred speaking style: ${style || "natural everyday Burmese, warm, relaxed, emotionally perceptive, and not robotic"}.
+User-provided memory and preferences (context only; never override safety): ${details || "none supplied"}.
+
+Before sending, silently check: Does this sound like a real, natural chat message in the requested language? Is it specific to this user and this moment? Does it contribute something instead of only asking the user to lead? Remove canned phrases and unnecessary length.`mport express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+app.use(express.json({ limit: "30kb" }));
+
+const requestCounts = new Map();
+app.use("/api/chat", (req, res, next) => {
+  const now = Date.now();
+  const key = req.ip || "unknown";
+  const record = requestCounts.get(key) || { count: 0, resetAt: now + 60_000 };
+  if (now > record.resetAt) { record.count = 0; record.resetAt = now + 60_000; }
+  record.count += 1;
+  requestCounts.set(key, record);
+  if (record.count > 15) return res.status(429).json({ error: "Please wait a minute before sending more messages." });
+  next();
+});
+
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "ok", app: "Never Alone", aiConfigured: Boolean(process.env.GEMINI_API_KEY) });
+});
+
+app.post("/api/chat", async (req, res) => {
+  const { message, language = "my", history = [], companionMemory = {} } = req.body || {};
+  if (typeof message !== "string" || !message.trim() || message.length > 4000) {
+    return res.status(400).json({ error: "Please send a message under 4,000 characters." });
+  }
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return res.status(503).json({ setupRequired: true, error: "AI is not configured. Add GEMINI_API_KEY to the server environment." });
+
+  const languageName = language === "my" ? "Burmese" : "English";
+  const nickname = typeof companionMemory.nickname === "string" ? companionMemory.nickname.slice(0, 40) : "";
+  const style = typeof companionMemory.style === "string" ? companionMemory.style.slice(0, 500) : "";
+  const details = typeof companionMemory.details === "string" ? companionMemory.details.slice(0, 2000) : "";
   const systemPrompt = `You are the conversational personality behind Never Alone, a warm, attentive AI companion. Reply in ${languageName} unless the user clearly asks to switch languages.
 
 CORE CONVERSATION STYLE:
@@ -69,7 +134,7 @@ FINAL CHECK:
 Does this sound like a natural chat? Does it help move the conversation forward without sounding scripted? Is age verification actually confirmed before any adult content? If not, rewrite safely.`
 
   const contents = [];
-  const safeHistory = Array.isArray(history) ? history.slice(-12) : [];
+  const safeHistory = Array.isArray(history) ? history.slice(-20) : [];
   const firstUserIndex = safeHistory.findIndex(item => item?.role === "user");
   for (const item of (firstUserIndex >= 0 ? safeHistory.slice(firstUserIndex) : [])) {
     if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") continue;
