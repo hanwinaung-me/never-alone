@@ -126,7 +126,7 @@ function App() {
         body: JSON.stringify({
           message: clean,
           language: lang,
-          history: next.slice(-12),
+          history: next.slice(-20),
           companionMemory: {
             nickname: memory.nickname,
             style: memory.style,
