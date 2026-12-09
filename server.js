@@ -143,7 +143,7 @@ Does this sound like a natural chat? Does it help move the conversation forward 
   if (!contents.length || contents[contents.length - 1].role !== "user") contents.push({ role: "user", parts: [{ text: message.trim() }] });
 
   try {
-    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+    const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
     const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
